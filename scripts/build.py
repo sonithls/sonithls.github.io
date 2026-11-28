@@ -105,7 +105,7 @@ def structured_data(slug, title, description):
         graph.extend([{
             "@type": "WebSite", "@id": SITE_URL + "#website",
             "url": SITE_URL, "name": "Sonith L. S.",
-            "alternateName": ["Sonith L S", "sonithls.github.io"],
+            "alternateName": ["Sonith L S"],
             "publisher": {"@id": SITE_URL + "#person"},
         }, {
             "@type": "Person", "@id": SITE_URL + "#person",
