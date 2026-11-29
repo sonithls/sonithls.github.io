@@ -1,13 +1,29 @@
 'use strict';
 document.documentElement.classList.add('js');
 
+// Each research card cycles its figures and captions independently.
+document.querySelectorAll('.research-gallery').forEach(gallery => {
+  const slides = [...gallery.querySelectorAll('[data-research-slide]')];
+  const controls = gallery.closest('.research-highlight').querySelector('.research-gallery-controls');
+  const count = controls.querySelector('[data-gallery-count]');
+  let active = 0;
+  function showFigure(index) {
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => { slide.hidden = i !== active; });
+    count.textContent = `${active + 1}/${slides.length}`;
+  }
+  controls.querySelector('[data-gallery-prev]').addEventListener('click', () => showFigure(active - 1));
+  controls.querySelector('[data-gallery-next]').addEventListener('click', () => showFigure(active + 1));
+  controls.hidden = false;
+});
+
 // Enlarge research plots above the current page, with native modal keyboard support.
 const figureLinks = [...document.querySelectorAll('.highlight-figure > a')];
 if (figureLinks.length && typeof HTMLDialogElement !== 'undefined') {
   const lightbox = document.createElement('dialog');
   lightbox.className = 'figure-lightbox';
-  lightbox.setAttribute('aria-labelledby', 'figure-lightbox-title');
-  lightbox.innerHTML = '<div class="figure-lightbox-toolbar"><h2 id="figure-lightbox-title">Research figure</h2><button type="button" class="figure-lightbox-close" aria-label="Close enlarged figure">Close <span aria-hidden="true">×</span></button></div><img class="figure-lightbox-image" alt=""><p class="figure-lightbox-caption"></p>';
+  lightbox.setAttribute('aria-label', 'Enlarged research figure');
+  lightbox.innerHTML = '<div class="figure-lightbox-toolbar"><button type="button" class="figure-lightbox-close" aria-label="Close enlarged figure">Close <span aria-hidden="true">×</span></button></div><img class="figure-lightbox-image" alt=""><p class="figure-lightbox-caption"></p>';
   document.body.append(lightbox);
   const enlargedImage = lightbox.querySelector('img');
   const caption = lightbox.querySelector('.figure-lightbox-caption');
