@@ -1,0 +1,57 @@
+[
+  {
+    "asset": "tcp-j1822-lightcurve.webp",
+    "paper": "TCP J18224935-2408280: a symbiotic star identified during outburst",
+    "authors": "L. S. Sonith and U. S. Kamath",
+    "journal": "MNRAS 526, 6381–6390 (2023)",
+    "doi": "10.1093/mnras/stad3121",
+    "source_pdf": "https://arxiv.org/pdf/2311.18475",
+    "figure": "1",
+    "pdf_page": 3,
+    "processing": "Plot region extracted from the PDF with axes and legend intact, rendered with Poppler, and encoded as WebP. No data or labels changed."
+  },
+  {
+    "asset": "yy-her-phase-evolution.webp",
+    "paper": "The 2021 Hot-type Symbiotic Outburst of YY Herculis: An Optical Follow-up Study",
+    "authors": "L. S. Sonith and U. S. Kamath",
+    "journal": "ApJ 991, 229 (2025)",
+    "doi": "10.3847/1538-4357/adf1e7",
+    "source_pdf": "https://arxiv.org/pdf/2602.18596",
+    "figure": "10 (arXiv version)",
+    "pdf_page": 12,
+    "processing": "Plot region extracted from the PDF with all six panels, axes and legends intact, rendered with Poppler, and encoded as WebP. No data or labels changed."
+  },
+  {
+    "asset": "yy-her-line-profiles.webp",
+    "paper": "The 2021 Hot-type Symbiotic Outburst of YY Herculis: An Optical Follow-up Study",
+    "authors": "L. S. Sonith and U. S. Kamath",
+    "journal": "ApJ 991, 229 (2025)",
+    "doi": "10.3847/1538-4357/adf1e7",
+    "source_pdf": "https://arxiv.org/pdf/2602.18596",
+    "figure": "11 (arXiv version)",
+    "pdf_page": 12,
+    "processing": "Plot region extracted from the PDF with all six panels, axes and legends intact, rendered with Poppler, and encoded as WebP. No data or labels changed."
+  },
+  {
+    "asset": "tcp-j1822-hot-component.webp",
+    "paper": "TCP J18224935-2408280: a symbiotic star identified during outburst",
+    "authors": "L. S. Sonith and U. S. Kamath",
+    "journal": "MNRAS 526, 6381–6390 (2023)",
+    "doi": "10.1093/mnras/stad3121",
+    "source_pdf": "https://arxiv.org/pdf/2311.18475",
+    "figure": "9",
+    "pdf_page": 7,
+    "processing": "Plot region extracted from the PDF with axes and legend intact, rendered with Poppler, and encoded as WebP. No data or labels changed."
+  },
+  {
+    "asset": "cm-aql-continuum.webp",
+    "paper": "Optical Spectroscopic study of the Cool-type Classical Symbiotic Outburst of CM Aquilae",
+    "authors": "L. S. Sonith and U. S. Kamath",
+    "status": "Manuscript under review",
+    "draft_date": "2026-10-23",
+    "source_pdf": "https://drive.google.com/file/d/1UNLxjqm7F0jcsdBZ9NVm0FHXCDbIq6fz/view",
+    "figure": "12",
+    "pdf_page": 14,
+    "processing": "Original plot region rendered using Poppler and encoded as WebP. All axes, legends, and plotted components retained; data and labels unchanged."
+  }
+]

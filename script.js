@@ -1,6 +1,42 @@
 'use strict';
 document.documentElement.classList.add('js');
 
+// Enlarge research plots above the current page, with native modal keyboard support.
+const figureLinks = [...document.querySelectorAll('.highlight-figure > a')];
+if (figureLinks.length && typeof HTMLDialogElement !== 'undefined') {
+  const lightbox = document.createElement('dialog');
+  lightbox.className = 'figure-lightbox';
+  lightbox.setAttribute('aria-labelledby', 'figure-lightbox-title');
+  lightbox.innerHTML = '<div class="figure-lightbox-toolbar"><h2 id="figure-lightbox-title">Research figure</h2><button type="button" class="figure-lightbox-close" aria-label="Close enlarged figure">Close <span aria-hidden="true">×</span></button></div><img class="figure-lightbox-image" alt=""><p class="figure-lightbox-caption"></p>';
+  document.body.append(lightbox);
+  const enlargedImage = lightbox.querySelector('img');
+  const caption = lightbox.querySelector('.figure-lightbox-caption');
+  let figureTrigger = null;
+  figureLinks.forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      figureTrigger = link;
+      enlargedImage.src = link.href;
+      enlargedImage.alt = link.querySelector('img').alt;
+      caption.textContent = link.closest('figure').querySelector('figcaption')?.textContent.replace(/Click to enlarge\./g, '').trim() || '';
+      lightbox.showModal();
+      document.body.classList.add('figure-lightbox-open');
+    });
+  });
+  lightbox.querySelector('button').addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', event => {
+    if (event.target !== lightbox) return;
+    const rect = lightbox.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) lightbox.close();
+  });
+  lightbox.addEventListener('close', () => {
+    document.body.classList.remove('figure-lightbox-open');
+    figureTrigger?.focus();
+  });
+}
+
 // Fade on the first visit in this tab and on reload, but not between pages.
 let fadeBackground = true;
 try {
